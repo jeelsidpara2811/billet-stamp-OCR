@@ -1,0 +1,17 @@
+raw_texts:
+
+
+
+
+
+
+
+
+2 6 7
+
+
+
+number_groups (text,len,avg_conf,row,x_range):
+762 (len=3, conf=0.0, row=0, x=596-847)
+
+selected: charge_id=None, secondary_charge=None

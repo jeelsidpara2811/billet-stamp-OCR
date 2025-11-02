@@ -1,0 +1,20 @@
+raw_texts:
+8 71 0 4
+
+
+
+
+
+3 5 2 8 7 4 7 3 0
+
+4 4 40 477 4 4 4 7 227 544 8 2 7 7 1 2 4 2440 1 72 7
+
+
+
+number_groups (text,len,avg_conf,row,x_range):
+544 (len=3, conf=8.0, row=1, x=917-945)
+2227 (len=4, conf=30.5, row=3, x=907-963)
+2440 (len=4, conf=0.0, row=13, x=1201-1230)
+477 (len=3, conf=31.0, row=19, x=482-505)
+
+selected: charge_id=None, secondary_charge=2227

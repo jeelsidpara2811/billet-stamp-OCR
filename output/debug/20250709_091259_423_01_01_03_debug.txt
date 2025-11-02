@@ -1,0 +1,17 @@
+raw_texts:
+
+
+
+
+
+
+5 1
+
+3 8 2533 4
+
+
+
+number_groups (text,len,avg_conf,row,x_range):
+253313 (len=6, conf=1.7, row=3, x=673-987)
+
+selected: charge_id=253313, secondary_charge=None

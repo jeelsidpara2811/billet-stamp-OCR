@@ -1,0 +1,18 @@
+raw_texts:
+
+
+
+
+
+
+
+
+9 0000 405 6
+
+
+
+number_groups (text,len,avg_conf,row,x_range):
+0000 (len=4, conf=0.0, row=0, x=534-553)
+405 (len=3, conf=57.0, row=1, x=320-343)
+
+selected: charge_id=None, secondary_charge=0000

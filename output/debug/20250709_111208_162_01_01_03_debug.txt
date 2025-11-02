@@ -1,0 +1,17 @@
+raw_texts:
+
+
+
+
+
+
+4
+
+8 29 5 2
+
+
+
+number_groups (text,len,avg_conf,row,x_range):
+2529 (len=4, conf=11.3, row=0, x=862-1047)
+
+selected: charge_id=None, secondary_charge=2529

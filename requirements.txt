@@ -1,0 +1,7 @@
+numpy
+opencv-python
+pytesseract
+matplotlib
+pandas
+scikit-learn
+tqdm

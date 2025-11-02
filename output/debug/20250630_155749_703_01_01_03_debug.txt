@@ -1,0 +1,24 @@
+raw_texts:
+1 252 7 7 4 2 49 2 4 5 4 47 0 4
+
+
+
+
+
+4 1 47 710 2 27 458 6 6 2 0 46 24 5 4 1 4 4 1 7 4 1 7 13 12 41 3 4 4 5 5 3 1
+
+48 5 7 7 2 7 32 4 4 3 2 3 4 2 6 3 3 1 7 4 3 3 2 8 8 2 4 5 2 2 2 5
+
+
+
+number_groups (text,len,avg_conf,row,x_range):
+4723 (len=4, conf=9.0, row=2, x=796-916)
+710 (len=3, conf=32.0, row=4, x=492-554)
+458 (len=3, conf=3.0, row=5, x=493-707)
+25246 (len=5, conf=0.0, row=8, x=597-892)
+24552 (len=5, conf=18.8, row=10, x=73-352)
+4112 (len=4, conf=14.0, row=25, x=1410-1470)
+553 (len=3, conf=40.7, row=29, x=556-634)
+475 (len=3, conf=4.5, row=29, x=1343-1482)
+
+selected: charge_id=None, secondary_charge=4723

@@ -1,0 +1,24 @@
+raw_texts:
+1 4 3 6 7 4
+
+
+
+
+
+07 4 4 07 0 4 4 44 32 0 74 7 2 1 4 07 41 4 5 43 0 4 4 1 7 2 4 1 4 4 2 3
+
+04 1 47 7 07 0 4 78 33 7 41 4 07 34 4 4 4 7 45 2 2 1 7 4
+
+
+
+number_groups (text,len,avg_conf,row,x_range):
+14744 (len=5, conf=32.8, row=3, x=328-543)
+070700 (len=6, conf=0.0, row=4, x=635-925)
+444 (len=3, conf=11.0, row=5, x=226-357)
+3233 (len=4, conf=16.0, row=6, x=50-213)
+4141 (len=4, conf=0.0, row=8, x=526-693)
+07074 (len=5, conf=0.0, row=9, x=526-703)
+543 (len=3, conf=17.0, row=10, x=251-320)
+454 (len=3, conf=0.0, row=16, x=408-501)
+
+selected: charge_id=070700, secondary_charge=3233
