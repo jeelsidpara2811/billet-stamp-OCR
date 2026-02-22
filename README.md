@@ -19,6 +19,73 @@ The pipeline uses Tesseract OCR with custom preprocessing to handle challenging 
 - **Multi-PSM OCR** for robust digit detection
 - **Smart grouping** to reconstruct numbers from scattered digits
 
+## Project Structure
+
+```
+billet_stamp-main/
+├── images/              # Input images
+├── output/
+│   ├── results.csv      # Extracted numbers (charge_id, secondary_charge)
+│   └── debug/           # Preprocessed images & debug logs
+├── src/
+│   ├── config.py        # Path configuration
+│   ├── run_pipeline.py  # Main pipeline script
+│   ├── preprocessing/   # Image preprocessing modules
+│   ├── ocr/             # OCR wrapper functions
+│   └── *.ipynb          # Jupyter notebooks for exploration
+├── requirements.txt
+└── README.md
+```
+
+## Inputs
+
+### Example of an imput image of images folder  
+
+![OCR Input](demo_of_i_&_o/20250630_155031_053_01_01_03.png)
+
+## Outputs 
+
+After performing OCR
+
+charge_id : 489730
+secondary_charge : 4033
+
+### CSV file with columns:
+
+```csv
+image_name,charge_id,secondary_charge
+20250630_155031_053_01_01_03.png,489780,4033
+```
+## Technical Details
+
+### Preprocessing Pipeline
+1. Perspective correction (warping)
+2. QR code masking
+3. Deskewing
+4. Grayscale conversion & upscaling
+5. Bilateral filtering (denoising)
+6. CLAHE (contrast enhancement)
+7. Adaptive thresholding (binarization)
+8. Morphological operations (cleanup)
+
+### OCR Strategy
+- Multiple PSM modes (6, 7, 10, 11, 12, 13)
+- Digit-only whitelist
+- Spatial grouping of scattered tokens
+- Smart selection based on length & position
+
+## Requirements
+
+```
+numpy
+opencv-python
+pytesseract
+matplotlib
+pandas
+scikit-learn
+tqdm
+```
+
 ## Installation
 
 ### Prerequisites
@@ -49,7 +116,7 @@ brew install tesseract
 ### 2. Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/jeelsidpara2811/billet-stamp-OCR
 cd billet_stamp-main
 ```
 
@@ -96,33 +163,7 @@ jupyter notebook
 Open notebooks:
 - `01_explore_image.ipynb` - Dataset exploration
 - `02_baseline_classical.ipynb` - OCR testing
-
-## Project Structure
-
-```
-billet_stamp-main/
-├── images/              # Input images
-├── output/
-│   ├── results.csv      # Extracted numbers (charge_id, secondary_charge)
-│   └── debug/           # Preprocessed images & debug logs
-├── src/
-│   ├── config.py        # Path configuration
-│   ├── run_pipeline.py  # Main pipeline script
-│   ├── preprocessing/   # Image preprocessing modules
-│   ├── ocr/             # OCR wrapper functions
-│   └── *.ipynb          # Jupyter notebooks for exploration
-├── requirements.txt
-└── README.md
-```
-
-## Output Format
-
-CSV file with columns:
-```csv
-image_name,charge_id,secondary_charge
-20250630_155031_053_01_01_03.png,287404,4039
-```
-
+ 
 ## Troubleshooting
 
 **Issue: "Tesseract not found"**
@@ -137,32 +178,5 @@ pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tessera
 - Check `output/debug/*_debug.txt` to see detected number groups
 - Adjust preprocessing parameters in `preprocessing/image_utils.py`
 
-## Requirements
 
-```
-numpy
-opencv-python
-pytesseract
-matplotlib
-pandas
-scikit-learn
-tqdm
-```
 
-## Technical Details
-
-### Preprocessing Pipeline
-1. Perspective correction (warping)
-2. QR code masking
-3. Deskewing
-4. Grayscale conversion & upscaling
-5. Bilateral filtering (denoising)
-6. CLAHE (contrast enhancement)
-7. Adaptive thresholding (binarization)
-8. Morphological operations (cleanup)
-
-### OCR Strategy
-- Multiple PSM modes (6, 7, 10, 11, 12, 13)
-- Digit-only whitelist
-- Spatial grouping of scattered tokens
-- Smart selection based on length & position
