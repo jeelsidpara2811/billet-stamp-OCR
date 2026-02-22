@@ -1,2 +1,12 @@
-image/
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated outputs 
 output/
+
+# Image data of the project
+images/
