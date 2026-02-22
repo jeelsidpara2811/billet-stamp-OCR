@@ -1,115 +1,168 @@
-# Billet Stamp OCR – Exploration Project (Internship Brief)
+# Billet Stamp OCR
 
-## Context & Motivation
+Automated extraction of stamped identification numbers from metal billet images using classical OCR techniques.
 
-At the reheating furnace in a steel mill, square billets carry a **hard-stamped alphanumeric charge ID** on the front face. As billets enter the line, a flash-illuminated camera captures an image and an OCR step assigns the billet to its **charge**. Recent misreads trigger manual 4-eyes checks, causing line congestion.
-Your task is to **explore** practical open-source approaches to make the OCR step more robust under:
+## Overview
 
-* **Lighting/contrast variation** (embossed digits with specular highlights and shadows),
-* **Rotation** (digits typically rotated ~30–60°),
-* **Surface texture & noise** (grinding lines, dirt, chalk, QR sticker intrusions),
-* **Partial occlusions**.
+This project extracts two stamped numbers from metal billet images:
+- **Charge ID**: 6-digit number (e.g., `287404`)
+- **Secondary Charge**: 4-digit number (e.g., `4039`)
 
-> This is an **exploration** project. We don't expect a finished app, me we want to see your assumptions, baselines, experiments, prompts (if you use GenAI), code, and how you justify trade-offs — not whether you build a production system.
+The pipeline uses Tesseract OCR with custom preprocessing to handle challenging conditions like perspective distortion, low contrast, and scattered digits.
 
----
+## Features
 
-## Data
+- **Perspective correction** using contour detection and warping
+- **QR code masking** to prevent false digit detection
+- **Image deskewing** using Hough line detection
+- **Adaptive preprocessing** with CLAHE and morphological operations
+- **Multi-PSM OCR** for robust digit detection
+- **Smart grouping** to reconstruct numbers from scattered digits
 
-A small set (N=243) of grayscale billet-face images (see `*.png`). Each image typically shows:
+## Installation
 
-* One billet end face,
-* A diagonal **stamped 6-digit charge** (e.g., `489780`) plus a 3–4 digit secondary line (e.g., `1021`),
-* A **QR label** (ignore it for OCR of the stamp; you may use it as a geometric anchor if useful).
+### Prerequisites
 
-**No ground-truth CSV** is provided: part of the task is to propose/implement a light labeling strategy for a subset to evaluate your ideas.
+- Python 3.8 or higher
+- Tesseract OCR
 
----
+### 1. Install Tesseract OCR
 
-## What to Deliver
-
-Please keep it light. Your submission should include:
-
-1. **Short report (max 1/2 - 1 page or a Markdown report.md):**
-
-   * **Problem statement & assumptions.** What must be true for your approach to work? Where could it fail?
-   * **Exploratory data analysis (EDA).** Rotations, contrast, typical ROI location, failure modes.
-   * **Baselines** and **improvements** you tried, with reasoning for each.
-   * **Evaluation plan** and results (see “Metrics & Labeling” below).
-   * **What didn’t work** and why (show your dead ends).
-   * **Next steps** you would take with more time or more data.
-
-2. **Code (open-source stack only):**
-
-   * A **reproducible notebook** (`.ipynb`) or a simple script demonstrating your pipeline end-to-end on the sample images.
-   * Clear **setup instructions** (conda/pip requirements).
-   * Small, readable functions — prefer clarity over cleverness.
-
-3. **Transparency of GenAI use (if any):**
-
-   * If you used ChatGPT/Gemini/Copilot: include **prompts**, **generated snippets**, and your **critique/edits**. Show that you can drive tools, not copy them.
-
-4. **max. 5 slides** that tell the story: problem → idea → experiments → evidence → recommendation.
-
----
-
-## Scope & Timebox
-
-Target **max 6 hours** total. Don’t over-engineer. We want to see prioritization and judgment. Thats not a exam, we want to talk to you about it and we know your background is not in steel production. We don't ask you questions we already know the answer.
-
-## Modelling & Metrics & Labeling
-
-* You can use every model or method you thinks its best for you. Either you already have experience with it, or its com computer vision, OCR, reinforcement learning, special Deep Learning approach.
-
-* **Light labeling plan (your proposal):**
-
-  * you can manually annotate **30–50 images** with the stamped charge.
-  * you can train-test split. 
-  * you can crop the numbers for training
-
-## Engineering Constraints & Rules
-
-* **Open-source only** (Python recommended): `opencv-python`, `pytesseract`, `scikit-image`, `numpy`, `pandas`, `torch` (if you train), `mmocr`/`ultralytics` (optional).
-* don't use paid AI tools for **ideation**.
-* Keep it **deterministic** where possible (set seeds).
-* Favor **simple, fast preprocessing** that could plausibly run near real-time.
-* We are not expecting a full developed Docker deployable app. Just explore and think about and teach us. (expect that we have no clue)
-
----
-
-## Deliverable Checklist
-
-* [ ] README.md with: setup, how to run, assumptions, and limits
-* [ ] `exploration.ipynb` (or `main.py`) with EDA → baseline → (optional) learned model
-* [ ] `requirements.txt` or `environment.yml`
-* [ ] Annotated prompts & reflections (if you used GenAI)
-* [ ] 5–10 slides (PDF) with results and recommendations
-
-## What We’re *Not* Asking For
-
-* No production Docker, PLC integration, or line I/O.
-* No proprietary SDKs.
-* No exhaustive hyperparameter sweeps.
-
-### Commit Suggestions
-
-Zip your repo (or provide a private Git link) with the structure:
-
-```
-/billet_stamp/
-  README.md
-  src/            # code and exploration here
-  images/ 
-  slides.pdf
-  prompts/        # (if used)
+**Windows:**
+```powershell
+# Download installer from: https://github.com/UB-Mannheim/tesseract/wiki
+# Install to default location: C:\Program Files\Tesseract-OCR
+# Add to PATH or set pytesseract path in code
 ```
 
----
+**Linux:**
+```bash
+sudo apt-get update
+sudo apt-get install tesseract-ocr
+```
 
-## Assumptions We Expect You To Challenge
+**macOS:**
+```bash
+brew install tesseract
+```
 
-* That the stamp is always present and fully visible.
-* That the dominant billet groove angle reliably estimates rotation.
-* That digit font/size is constant across all charges and customers.
-* That a single global thresholding strategy suffices across lighting extremes.
-* When you present, don't expect that we understand the technical part or that we already have a solution you test against. Feel free.
+### 2. Clone Repository
+
+```bash
+git clone <repository-url>
+cd billet_stamp-main
+```
+
+### 3. Create Virtual Environment
+
+```bash
+# Windows
+python -m venv venv
+venv\Scripts\activate
+
+# Linux/macOS
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Usage
+
+### Process All Images
+
+Place your billet images in the `images/` folder, then run:
+
+```bash
+cd src
+python run_pipeline.py
+```
+
+Results will be saved to:
+- `output/results.csv` - Extracted numbers
+- `output/debug/` - Preprocessed images and debug logs
+
+### Explore in Jupyter
+
+```bash
+cd src
+jupyter notebook
+```
+
+Open notebooks:
+- `01_explore_image.ipynb` - Dataset exploration
+- `02_baseline_classical.ipynb` - OCR testing
+
+## Project Structure
+
+```
+billet_stamp-main/
+├── images/              # Input images
+├── output/
+│   ├── results.csv      # Extracted numbers (charge_id, secondary_charge)
+│   └── debug/           # Preprocessed images & debug logs
+├── src/
+│   ├── config.py        # Path configuration
+│   ├── run_pipeline.py  # Main pipeline script
+│   ├── preprocessing/   # Image preprocessing modules
+│   ├── ocr/             # OCR wrapper functions
+│   └── *.ipynb          # Jupyter notebooks for exploration
+├── requirements.txt
+└── README.md
+```
+
+## Output Format
+
+CSV file with columns:
+```csv
+image_name,charge_id,secondary_charge
+20250630_155031_053_01_01_03.png,287404,4039
+```
+
+## Troubleshooting
+
+**Issue: "Tesseract not found"**
+```python
+# Add to src/ocr/ocr_utils.py (top of file):
+import pytesseract
+pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+```
+
+**Issue: Low extraction accuracy**
+- Check `output/debug/pre_*.png` to verify preprocessing quality
+- Check `output/debug/*_debug.txt` to see detected number groups
+- Adjust preprocessing parameters in `preprocessing/image_utils.py`
+
+## Requirements
+
+```
+numpy
+opencv-python
+pytesseract
+matplotlib
+pandas
+scikit-learn
+tqdm
+```
+
+## Technical Details
+
+### Preprocessing Pipeline
+1. Perspective correction (warping)
+2. QR code masking
+3. Deskewing
+4. Grayscale conversion & upscaling
+5. Bilateral filtering (denoising)
+6. CLAHE (contrast enhancement)
+7. Adaptive thresholding (binarization)
+8. Morphological operations (cleanup)
+
+### OCR Strategy
+- Multiple PSM modes (6, 7, 10, 11, 12, 13)
+- Digit-only whitelist
+- Spatial grouping of scattered tokens
+- Smart selection based on length & position
